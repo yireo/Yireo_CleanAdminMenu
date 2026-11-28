@@ -32,7 +32,8 @@ class CleanMenuModelPlugin
 
         $this->processedMenuModels[$result] = true;
 
-        if ($result->get($this->thirdPartyBucket) === null) {
+        $bucket = $result->get($this->thirdPartyBucket);
+        if ($bucket === null) {
             return $result;
         }
 
@@ -55,7 +56,22 @@ class CleanMenuModelPlugin
             $this->moveToThirdPartyBucket($result, $menuItemId);
         }
 
+        if (false === $this->hasVisibleChildren($bucket)) {
+            $result->remove($this->thirdPartyBucket);
+        }
+
         return $result;
+    }
+
+    private function hasVisibleChildren(MenuItem $bucket): bool
+    {
+        foreach ($bucket->getChildren() as $menuItem) {
+            if ($menuItem->isAllowed() && false === $menuItem->isDisabled()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function isThirdPartyMenuItem(MenuItem $menuItem): bool
