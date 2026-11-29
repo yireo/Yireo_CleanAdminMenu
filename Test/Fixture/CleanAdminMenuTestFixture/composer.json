@@ -1,0 +1,15 @@
+{
+    "name": "yireo/magento2-clean-admin-menu-test-fixture",
+    "version": "1.0.0",
+    "description": "Admin menu fixtures for Yireo_CleanAdminMenu Playwright tests. Do not install in production.",
+    "type": "magento2-module",
+    "require": {
+        "yireo/magento2-clean-admin-menu": "*"
+    },
+    "license": "OSL-3.0",
+    "autoload": {
+        "files": [
+            "registration.php"
+        ]
+    }
+}

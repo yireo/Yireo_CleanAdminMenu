@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Yireo_CleanAdminMenuTestFixture::root" title="Clean Admin Menu Fixture" module="Yireo_CleanAdminMenuTestFixture" sortOrder="150" resource="Yireo_CleanAdminMenuTestFixture::menu"/>
+        <add id="Yireo_CleanAdminMenuTestFixture::group" title="Fixture Group" module="Yireo_CleanAdminMenuTestFixture" parent="Yireo_CleanAdminMenuTestFixture::root" sortOrder="10" resource="Yireo_CleanAdminMenuTestFixture::menu"/>
+        <add id="Yireo_CleanAdminMenuTestFixture::link" title="Fixture Dashboard Link" module="Yireo_CleanAdminMenuTestFixture" parent="Yireo_CleanAdminMenuTestFixture::group" sortOrder="10" action="adminhtml/dashboard" resource="Yireo_CleanAdminMenuTestFixture::menu"/>
+    </menu>
+</config>
