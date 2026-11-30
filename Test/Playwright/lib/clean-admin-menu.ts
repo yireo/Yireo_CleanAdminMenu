@@ -7,6 +7,7 @@ export const BUCKET_TITLE = 'Third Party';
 export const BUCKET_UI_ID = 'menu-yireo-cleanadminmenu-thirdparty';
 export const FIXTURE_ROOT_TITLE = 'Clean Admin Menu Fixture';
 export const FIXTURE_ROOT_UI_ID = 'menu-yireo-cleanadminmenutestfixture-root';
+export const FIXTURE_GROUP_TITLE = 'Fixture Group';
 export const FIXTURE_LINK_TITLE = 'Fixture Dashboard Link';
 
 const env = (name: string): string => (process.env[name] ?? '').trim();
@@ -131,11 +132,21 @@ export async function closeAdminPopups(page: Page) {
     }
 }
 
+/**
+ * Open the "Third Party" submenu; a click before the admin menu widget is initialized is lost, so it is retried
+ */
 export async function openBucket(page: Page) {
     await page.waitForLoadState('load');
     await closeAdminPopups(page);
-    await getBucket(page).locator(':scope > a').click();
-    await expect(getBucketSubmenu(page)).toBeVisible();
+
+    const submenu = getBucketSubmenu(page);
+    await expect(async () => {
+        if (!await submenu.isVisible()) {
+            await getBucket(page).locator(':scope > a').click();
+        }
+
+        await expect(submenu).toBeVisible({timeout: 1_000});
+    }).toPass({timeout: 15_000});
 }
 
 export {test, expect};

@@ -5,12 +5,14 @@ import {
     openBucket,
     getBucket,
     getBucketSubmenu,
+    getNavigation,
     getRootItems,
     getRootItemUiIds,
     BUCKET_TITLE,
     BUCKET_UI_ID,
     FIXTURE_ROOT_TITLE,
     FIXTURE_ROOT_UI_ID,
+    FIXTURE_GROUP_TITLE,
     FIXTURE_LINK_TITLE,
 } from './clean-admin-menu';
 
@@ -27,7 +29,7 @@ export function defineCleanAdminMenuTests(theme: string) {
         test('shows "Third Party" at root level instead of the third-party items', async function ({page}) {
             await expect(getBucket(page)).toHaveCount(1);
             await expect(getBucket(page).locator(':scope > a')).toHaveText(BUCKET_TITLE);
-            await expect(getRootItems(page).filter({hasText: FIXTURE_ROOT_TITLE})).toHaveCount(0);
+            await expect(getNavigation(page).locator(`:scope > li[data-ui-id="${FIXTURE_ROOT_UI_ID}"]`)).toHaveCount(0);
             await expect(getBucket(page).locator(`li[data-ui-id="${FIXTURE_ROOT_UI_ID}"]`)).toHaveCount(1);
         });
 
@@ -44,7 +46,8 @@ export function defineCleanAdminMenuTests(theme: string) {
 
             const submenu = getBucketSubmenu(page);
             await expect(submenu.locator('.submenu-title')).toHaveText(BUCKET_TITLE);
-            await expect(submenu.getByText(FIXTURE_ROOT_TITLE, {exact: true})).toBeVisible();
+            await expect(submenu.locator(`li[data-ui-id="${FIXTURE_ROOT_UI_ID}"]`)).toContainText(FIXTURE_ROOT_TITLE);
+            await expect(submenu.getByRole('link', {name: FIXTURE_GROUP_TITLE})).toBeVisible();
             await expect(submenu.getByRole('link', {name: FIXTURE_LINK_TITLE})).toBeVisible();
         });
 
@@ -89,7 +92,7 @@ export function defineCleanAdminMenuTests(theme: string) {
 
         await expect(getRootItems(page).first()).toBeVisible();
         await expect(getBucket(page)).toHaveCount(0);
-        await expect(page.locator('#nav').getByText(BUCKET_TITLE, {exact: true})).toHaveCount(0);
+        await expect(getNavigation(page).getByText(BUCKET_TITLE, {exact: true})).toHaveCount(0);
     });
 
     test('leaves the storefront untouched', async function ({page}) {
