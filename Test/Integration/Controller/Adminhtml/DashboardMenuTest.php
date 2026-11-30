@@ -153,7 +153,7 @@ class DashboardMenuTest extends AbstractBackendController
         $this->_objectManager->get(UserResource::class)->save($user);
 
         $this->_objectManager->get(AclBuilder::class)->resetRuntimeAcl();
-        $this->_auth->logout();
+        $this->_session->destroy(['send_expire_cookie' => false]);
         $this->_auth->login('cleanAdminMenuUser', TestFrameworkBootstrap::ADMIN_PASSWORD);
         $this->_objectManager->get(SecurityAuthPlugin::class)->afterLogin($this->_auth);
     }
