@@ -10,6 +10,7 @@ use Magento\Authorization\Model\Role;
 use Magento\Authorization\Model\Rules;
 use Magento\Authorization\Model\UserContextInterface;
 use Magento\Framework\Acl\Builder as AclBuilder;
+use Magento\Framework\App\Response\Http as HttpResponse;
 use Magento\Security\Model\Plugin\Auth as SecurityAuthPlugin;
 use Magento\TestFramework\Bootstrap as TestFrameworkBootstrap;
 use Magento\TestFramework\TestCase\AbstractBackendController;
@@ -94,7 +95,9 @@ class DashboardMenuTest extends AbstractBackendController
     private function dispatchDashboard(): DOMXPath
     {
         $this->dispatch($this->uri);
-        $html = (string)$this->getResponse()->getBody();
+        $response = $this->getResponse();
+        $this->assertInstanceOf(HttpResponse::class, $response);
+        $html = (string)$response->getBody();
         $this->assertStringContainsString('id="nav"', $html, 'No admin menu found in the dashboard');
 
         $document = new DOMDocument();
@@ -150,7 +153,7 @@ class DashboardMenuTest extends AbstractBackendController
         $this->_objectManager->get(UserResource::class)->save($user);
 
         $this->_objectManager->get(AclBuilder::class)->resetRuntimeAcl();
-        $this->_auth->getAuthStorage()->destroy(['send_expire_cookie' => false]);
+        $this->_auth->logout();
         $this->_auth->login('cleanAdminMenuUser', TestFrameworkBootstrap::ADMIN_PASSWORD);
         $this->_objectManager->get(SecurityAuthPlugin::class)->afterLogin($this->_auth);
     }

@@ -12,7 +12,6 @@ use Magento\TestFramework\ObjectManager;
 
 trait ThirdPartyMenu
 {
-    private const BUCKET = 'Yireo_CleanAdminMenu::thirdParty';
     private const FAKE_ITEM = 'Foo_Bar::root';
     private const FAKE_CHILD = 'Foo_Bar::child';
 

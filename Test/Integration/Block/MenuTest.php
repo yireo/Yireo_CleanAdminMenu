@@ -21,6 +21,8 @@ class MenuTest extends TestCase
 {
     use ThirdPartyMenu;
 
+    private const BUCKET = 'Yireo_CleanAdminMenu::thirdParty';
+
     protected function setUp(): void
     {
         Bootstrap::getObjectManager()->get(Auth::class)->login(
@@ -31,7 +33,7 @@ class MenuTest extends TestCase
 
     protected function tearDown(): void
     {
-        Bootstrap::getObjectManager()->get(Auth::class)->getAuthStorage()->destroy(['send_expire_cookie' => false]);
+        Bootstrap::getObjectManager()->get(Auth::class)->logout();
     }
 
     public function testPluginIsRegistered(): void
