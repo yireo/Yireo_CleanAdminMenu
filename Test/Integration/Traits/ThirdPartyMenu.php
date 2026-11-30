@@ -55,7 +55,7 @@ trait ThirdPartyMenu
         $menuItemIds = ['Magento_Marketplace::partners'];
         foreach ($menu as $menuItem) {
             $moduleName = (string)($menuItem->toArray()['module'] ?? '');
-            if (!str_starts_with($moduleName, 'Magento_') && !str_starts_with($moduleName, 'Yireo_CleanAdminMenu')) {
+            if (!str_starts_with($moduleName, 'Magento_') && $moduleName !== 'Yireo_CleanAdminMenu') {
                 $menuItemIds[] = (string)$menuItem->getId();
             }
         }

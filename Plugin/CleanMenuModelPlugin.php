@@ -90,7 +90,7 @@ class CleanMenuModelPlugin
             return false;
         }
 
-        if (str_starts_with($moduleName, self::OWN_MODULE)) {
+        if ($moduleName === self::OWN_MODULE) {
             return false;
         }
 

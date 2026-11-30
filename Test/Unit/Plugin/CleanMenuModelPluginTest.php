@@ -154,6 +154,21 @@ class CleanMenuModelPluginTest extends TestCase
         $this->assertSame(['Yireo_CleanAdminMenu::other', self::BUCKET], $this->getRootIds($result));
     }
 
+    public function testModulesWithOwnModuleNameAsPrefixAreMoved(): void
+    {
+        $menu = $this->createMenu();
+        $menu->add($this->createItem('Yireo_CleanAdminMenuExtras::root', 'Yireo_CleanAdminMenuExtras'));
+        $menu->add($this->createBucket());
+
+        $result = $this->createPlugin()->afterGetMenuModel($this->createMenuBlock(), $menu);
+
+        $this->assertSame([self::BUCKET], $this->getRootIds($result));
+        $this->assertSame(
+            ['Yireo_CleanAdminMenuExtras::root'],
+            $this->getIds($result->get(self::BUCKET)->getChildren())
+        );
+    }
+
     public function testThirdPartyChildrenMoveAlongWithParent(): void
     {
         $children = $this->createMenu();
