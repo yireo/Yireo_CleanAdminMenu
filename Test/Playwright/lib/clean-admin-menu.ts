@@ -125,28 +125,31 @@ export async function getRootItemUiIds(page: Page): Promise<string[]> {
  * Close admin popups (like the Adobe usage tracking question) that appear on the first login of a new admin user
  */
 export async function closeAdminPopups(page: Page) {
+    await expect(page.locator('.page-wrapper .admin__form-loading-mask:visible')).toHaveCount(0, {timeout: 5_000});
+
     const popups = page.locator('.modal-popup._show');
     for (let count = await popups.count(); count > 0; count--) {
-        await popups.first().getByRole('button', {name: /Don't Allow|Close|Done/}).first().click();
+        await popups.first().getByRole('button', {name: /Don't Allow|Close|Done/}).first().click({timeout: 2_000});
         await expect(popups).toHaveCount(count - 1);
     }
 }
 
 /**
- * Open the "Third Party" submenu; a click before the admin menu widget is initialized is lost, so it is retried
+ * Open the "Third Party" submenu; a click before the admin menu widget is initialized is lost and admin popups (like
+ * the admin usage notification) may appear late and intercept the click, so both are retried
  */
 export async function openBucket(page: Page) {
     await page.waitForLoadState('load');
-    await closeAdminPopups(page);
 
     const submenu = getBucketSubmenu(page);
     await expect(async () => {
+        await closeAdminPopups(page);
         if (!await submenu.isVisible()) {
-            await getBucket(page).locator(':scope > a').click();
+            await getBucket(page).locator(':scope > a').click({timeout: 2_000});
         }
 
         await expect(submenu).toBeVisible({timeout: 1_000});
-    }).toPass({timeout: 15_000});
+    }).toPass({timeout: 30_000});
 }
 
 export {test, expect};
