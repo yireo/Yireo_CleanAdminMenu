@@ -25,7 +25,7 @@
     "config": [],
     "tests": {
         "unit": 21,
-        "integration": 16,
-        "functional": 18
+        "integration": 14,
+        "functional": 0
     }
 }
