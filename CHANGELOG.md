@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 10 December 2026
+### Changed
+- The "Third Party" menu item now uses the `Magento_Backend::admin` ACL resource; the `Yireo_CleanAdminMenu::thirdParty` ACL resource is removed, so role settings for it no longer apply (breaking)
+
+### Fixed
+- Restricted admin roles no longer lose their third-party menu items
+- An empty "Third Party" menu item is no longer shown when none of its children are visible
+- Menu items of modules whose name only starts with `Yireo_CleanAdminMenu` are now moved into "Third Party" too
+
 ## [1.0.0] - 27 November 2026
 ### Added
 - Initial release: moves all non-Magento root items of the admin menu into a "Third Party" menu item, hooking into the core menu model without JavaScript
